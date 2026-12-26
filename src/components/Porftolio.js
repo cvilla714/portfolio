@@ -621,6 +621,16 @@ const Porftolio = () => {
           <button className="btn btn-success mx-1">RSpec</button>
         </div>
         <br />
+        <b>DemoLink:</b>{' '}
+        <a
+          className="hyper-link"
+          onClick={() =>
+            window.open('https://cosmel-sports-articles.vercel.app/', '_blank')
+          }
+        >
+          <RiVidicon2Fill className="portfolio-media" />
+        </a>
+        <br />
         <b>
           GitHubCode:
           <a
