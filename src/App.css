@@ -209,132 +209,131 @@ nav ul li {
   }
 }
 
+/*-------------------------------Experience------------------------*/
+.experience {
+  background: var(--primary-white);
+  border-top: 1px solid var(--primary-grey);
+}
+
+.experience-job {
+  max-width: 50rem;
+  margin: 0 auto 2rem;
+}
+
+.experience-heading {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0 1rem;
+}
+
+.experience-heading h2 {
+  font-size: 1.4rem;
+  margin: 0;
+}
+
+.experience-dates,
+.experience-company {
+  color: var(--primary-dark-grey);
+}
+
+.experience-company {
+  margin-bottom: 0.5rem;
+}
+
 /*-------------------------------Porftolio------------------------*/
 .portfolio-wrapper {
   background: var(--primary-light-grey);
   padding: 3rem 0;
 }
 
-.portfolio-image {
+.portfolio-group {
+  font-size: 1.5rem;
+  text-align: center;
+  margin: 2.5rem 0 1rem;
+}
+
+.portfolio-image-box {
+  margin: 1rem;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+.portfolio-image-frame {
+  display: block;
+  position: relative;
   width: 15rem;
   height: 15rem;
+}
+
+.portfolio-image {
+  width: 100%;
+  height: 100%;
   object-fit: cover;
   border: 1px solid var(--primary-orange);
   padding: 0 0.5rem;
 }
 
-.portfolio-image-box {
-  position: relative;
-  margin: 1rem;
+.portfolio-title {
+  display: block;
+  margin-top: 0.5rem;
+  font-weight: 700;
 }
 
 /*-------------------------------Overflow Box ------------------------*/
 .overflow {
   position: absolute;
+  inset: 0;
   opacity: 0;
   background: var(--primary-black);
-  width: 15rem;
-  height: 15rem;
-  top: 0;
   border: 1px solid var(--primary-red);
-  cursor: pointer;
-}
-
-.portfolio-image-box:hover .overflow {
-  opacity: 60%;
-  transition: 0.3s ease-in-out;
 }
 
 .portfolio-icon {
   position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
   opacity: 0;
-  margin-left: -8rem;
-  margin-top: 7.2rem;
   color: var(--primary-orange);
   font-size: 1.5rem;
 }
 
-.portfolio-image-box:hover .portfolio-icon {
+.portfolio-image-box:hover .overflow,
+.portfolio-image-box:focus-visible .overflow {
+  opacity: 60%;
+  transition: 0.3s ease-in-out;
+}
+
+.portfolio-image-box:hover .portfolio-icon,
+.portfolio-image-box:focus-visible .portfolio-icon {
   opacity: 70%;
   transition: 0.3s ease-in-out;
-  cursor: pointer;
 }
 
-/*-------------------------------PopupBox ------------------------*/
-.portfolio-image-popbox-linter {
-  width: 45rem;
-  padding: var(--popupbox-padding);
+/*-------------------------------Project window ------------------------*/
+.project-image {
+  display: block;
+  max-width: 100%;
+  max-height: 50vh;
+  margin: 0 auto 1rem;
 }
 
-.portfolio-image-popupbox-game {
-  width: 29rem;
-  padding: var(--popupbox-padding);
-}
-
-.portfolio-image-popupbox-restaurant {
-  width: 51rem;
-  padding: var(--popupbox-padding);
-}
-
-.portfolio-image-popupbox-list {
-  width: 41rem;
-  padding: var(--popupbox-padding);
-}
-
-.portfolio-image-popupbox-weatherapp {
-  width: 27rem;
-  padding: var(--popupbox-padding);
-}
-
-.portfolio-image-popupbox-article {
-  width: 49rem;
-  padding: var(--popupbox-padding);
-}
-.hyper-link {
-  cursor: pointer;
-  color: var(--primary-orange);
-}
-
-.hyper-link:hover {
-  color: var(--primary-red);
-}
-
-.justimage {
-  width: 100%;
-  text-align: center;
-}
-
-.legen {
+.project-technologies {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
   margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
-.popupbox-wrapper {
-  margin-top: 7rem;
-}
-/*-------------------------------MediaQueries for PopupBox ------------------------*/
-@media (max-width: 768px) {
-  .portfolio-image-popupbox-linter,
-  .portfolio-image-popupbox-article,
-  .portfolio-image-popupbox-game,
-  .portfolio-image-popupbox-list,
-  .portfolio-image-popupbox-restaurant,
-  .portfolio-image-popupbox-weatherapp {
-    width: 100%;
-  }
-}
-
-@media (max-height: 570px) {
-  .portfolio-image-popupbox-linter,
-  .portfolio-image-popupbox-article,
-  .portfolio-image-popupbox-game,
-  .portfolio-image-popupbox-list,
-  .portfolio-image-popupbox-restaurant,
-  .portfolio-image-popupbox-weatherapp {
-    width: 100%;
-  }
-  .popupbox-wrapper {
-    height: 100%;
-  }
+.project-technologies .badge {
+  font-size: 0.9rem;
+  font-weight: 500;
+  padding: 0.5rem 0.75rem;
 }
 
 /*------------------------------Contact Components ------------------------*/
@@ -352,6 +351,14 @@ nav ul li {
 .contacts p {
   color: var(--primary-grey);
   font-size: 1, 2rem;
+}
+
+.contacts a {
+  color: var(--primary-orange);
+}
+
+.form-status {
+  margin-top: 1rem;
 }
 
 /*------------------------------Inputs ------------------------*/
@@ -433,7 +440,7 @@ textarea.form-control {
     padding: 0 1rem;
   }
 
-  .cotacts p {
+  .contacts p {
     padding: 0 0.4rem;
   }
 }
@@ -461,7 +468,3 @@ textarea.form-control {
   margin: 3rem;
 }
 
-.portfolio-media {
-  font-size: 2rem;
-  margin-left: 1rem;
-}

@@ -7637,14 +7637,6 @@
     "lodash" "^4.17.11"
     "tsparticles" "^1.18.10"
 
-"react-popupbox@^2.0.8":
-  "integrity" "sha512-5DT0SxLMIchKgnUkdPwTzvFhtTL5SOQd6n5dzUnnELiimjFE8eaQwL1n58NZUxs9oJsHXF3qQNvcgwEfn8VHrw=="
-  "resolved" "https://registry.npmjs.org/react-popupbox/-/react-popupbox-2.0.8.tgz"
-  "version" "2.0.8"
-  dependencies:
-    "deepmerge" "^1.3.2"
-    "react" "^16.3.1"
-
 "react-refresh@^0.11.0", "react-refresh@>=0.10.0 <1.0.0":
   "integrity" "sha512-F27qZr8uUqwhWZboondsPx8tnC3Ct3SxZA3V5WyEvujRyyNv0VYPhoBg1gZ8/MV5tubQp76Trw8lTv9hzRBa+A=="
   "resolved" "https://registry.npmjs.org/react-refresh/-/react-refresh-0.11.0.tgz"

@@ -4,44 +4,48 @@ import { useForm } from "react-hook-form";
 
 const Contact = () => {
   const [SuccessMessage, setSuccessMessage] = useState("");
+  const [sendError, setSendError] = useState(false);
+  const [sending, setSending] = useState(false);
 
   const { register, handleSubmit, errors } = useForm();
 
+  const email = "cosmelvg@gmail.com";
   const serviceID = "service_di6bqzs";
   const templateID = "template_jkssitf";
   const userID = "user_Q8mEyJ8twBkZBWtvxm1eV";
 
-  const onSubmit = (data, reset) => {
-    sendEmail(
-      serviceID,
-      templateID,
-      {
-        name: data.name,
-        phone: data.phone,
-        email: data.email,
-        subject: data.subject,
-        description: data.description,
-      },
-      userID
-    );
-    reset.target.reset();
-  };
-
-  const sendEmail = (serviceID, templateID, variables, userID) => {
+  const onSubmit = (data, event) => {
+    setSending(true);
+    setSuccessMessage("");
+    setSendError(false);
     emailjs
-      .send(serviceID, templateID, variables, userID)
+      .send(
+        serviceID,
+        templateID,
+        {
+          name: data.name,
+          phone: data.phone,
+          email: data.email,
+          subject: data.subject,
+          description: data.description,
+        },
+        userID
+      )
       .then(() => {
-        setSuccessMessage("Form sent succesfully!I'll contact you as soon as possible.");
+        setSuccessMessage("Message sent! I'll contact you as soon as possible.");
+        event.target.reset();
       })
-      .catch((err) => console.log(`Somethig went wrong ${err}`));
+      .catch(() => setSendError(true))
+      .finally(() => setSending(false));
   };
 
   return (
     <div id="contact" className="contacts">
       <div className="text-center">
         <h1>contact me</h1>
-        <p>Please Fill out the form and describe your project needs and I'll contact you as soon as possible.</p>
-        <span className="success-message">{SuccessMessage}</span>
+        <p>
+          Email me at <a href={`mailto:${email}`}>{email}</a> or fill out the form, and I'll contact you as soon as possible.
+        </p>
       </div>
       <div className="container">
         <form onSubmit={handleSubmit(onSubmit)}>
@@ -51,6 +55,7 @@ const Contact = () => {
               <div className="text-center">
                 <input
                   id="name"
+                  aria-label="Name"
                   type="text"
                   className="form-control"
                   placeholder="Name"
@@ -58,8 +63,8 @@ const Contact = () => {
                   ref={register({
                     required: "Please enter your name",
                     maxLength: {
-                      value: 20,
-                      message: "Please enter a name with fewe than 20 characters",
+                      value: 100,
+                      message: "Please enter a name with 100 characters or fewer",
                     },
                   })}
                 />
@@ -70,21 +75,20 @@ const Contact = () => {
               <div className="text-center">
                 <input
                   id="phone"
-                  type="phone"
+                  aria-label="Phone number"
+                  type="tel"
                   className="form-control"
-                  placeholder="Phone Number"
+                  placeholder="Phone Number (optional)"
                   name="phone"
-                  ref={register({
-                    required: "Please enter your phone number",
-                  })}
+                  ref={register}
                 />
                 <div className="line"></div>
               </div>
-              <span className="error-message">{errors.phone && errors.phone.message}</span>
               {/* EMAIL INPUT */}
               <div className="text-center">
                 <input
                   id="email"
+                  aria-label="Email"
                   type="email"
                   className="form-control"
                   placeholder="Email"
@@ -104,37 +108,47 @@ const Contact = () => {
               <div className="text-center">
                 <input
                   id="subject"
+                  aria-label="Subject"
                   type="text"
                   className="form-control"
                   placeholder="Subject"
                   name="subject"
                   ref={register({
-                    required: "OOPS, you forgot to inclue the subject",
+                    required: "Please enter a subject",
                   })}
                 />
                 <div className="line"></div>
               </div>
               <span className="error-message">{errors.subject && errors.subject.message}</span>
             </div>
-            <div className="col-md-6 col xs 12">
+            <div className="col-md-6 col-xs-12">
               {/* DESCRIPTION INPUT */}
               <div className="text-center">
                 <textarea
                   id="description"
+                  aria-label="Message"
                   type="text"
                   className="form-control"
-                  placeholder="Please describe your project"
+                  placeholder="Your message"
                   name="description"
                   ref={register({
-                    required: "Please describe shortly your projects needs...",
+                    required: "Please write a message",
                   })}
                 ></textarea>
                 <div className="line"></div>
               </div>
               <span className="error-message">{errors.description && errors.description.message}</span>
-              <button className="btn-main-offer contact-btn" type="submit">
-                Contact Me
+              <button className="btn-main-offer contact-btn" type="submit" disabled={sending}>
+                {sending ? "Sending..." : "Send message"}
               </button>
+              <p className="form-status" role="status">
+                <span className="success-message">{SuccessMessage}</span>
+                {sendError && (
+                  <span className="error-message">
+                    Your message could not be sent. Please email me at <a href={`mailto:${email}`}>{email}</a>.
+                  </span>
+                )}
+              </p>
             </div>
           </div>
         </form>
