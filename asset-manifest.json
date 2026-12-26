@@ -1,7 +1,7 @@
 {
   "files": {
     "main.css": "/portfolio/static/css/main.259eaeea.css",
-    "main.js": "/portfolio/static/js/main.b5e4c8db.js",
+    "main.js": "/portfolio/static/js/main.cb20dc25.js",
     "static/js/787.5db04c4e.chunk.js": "/portfolio/static/js/787.5db04c4e.chunk.js",
     "static/media/lifestylearticle.png": "/portfolio/static/media/lifestylearticle.c0724d56db5175b0fc10.png",
     "static/media/restaurant.png": "/portfolio/static/media/restaurant.70d245fd826285520b16.png",
@@ -18,11 +18,11 @@
     "static/media/linter.png": "/portfolio/static/media/linter.1e56c4888812989c7b7c.png",
     "index.html": "/portfolio/index.html",
     "main.259eaeea.css.map": "/portfolio/static/css/main.259eaeea.css.map",
-    "main.b5e4c8db.js.map": "/portfolio/static/js/main.b5e4c8db.js.map",
+    "main.cb20dc25.js.map": "/portfolio/static/js/main.cb20dc25.js.map",
     "787.5db04c4e.chunk.js.map": "/portfolio/static/js/787.5db04c4e.chunk.js.map"
   },
   "entrypoints": [
     "static/css/main.259eaeea.css",
-    "static/js/main.b5e4c8db.js"
+    "static/js/main.cb20dc25.js"
   ]
 }
