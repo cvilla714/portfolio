@@ -5,6 +5,7 @@ import Particles from "react-particles-js";
 import Navbar from "./components/Navbar";
 import Header from "./components/Header";
 import AboutMe from "./components/AboutMe";
+import Experience from "./components/Experience";
 import Porftolio from "./components/Porftolio";
 import Contacts from "./components/Contacts";
 import Footer from "./components/Footer";
@@ -36,6 +37,7 @@ function App() {
       <Navbar />
       <Header />
       <AboutMe />
+      <Experience />
       <Porftolio />
       <Contacts />
       <Footer />

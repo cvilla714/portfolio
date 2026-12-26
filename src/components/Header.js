@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import Typed from 'react-typed';
+import { Link } from 'react-scroll';
 
 const Header = () => {
   const [currentSection, setCurrentSection] = useState('front-end');
@@ -19,14 +20,14 @@ const Header = () => {
   return (
     <div id="home" className="header-wrapper">
       <div className="main-info">
-        <h1 className="main-header">Full-Stack Developer</h1>
+        <h1 className="main-header">Senior Full-Stack Developer</h1>
 
         {currentSection === 'front-end' && (
           <>
             <h2 className="tech-category">Front-End Technologies</h2>
             <Typed
               className="typed-text"
-              strings={['HTML/CSS', 'JavaScript', 'React', 'Redux', 'RTK Query', 'Webpack', 'Phaser']}
+              strings={['React', 'TypeScript', 'JavaScript', 'Redux', 'RTK Query', 'HTML/CSS']}
               typeSpeed={40}
               backSpeed={60}
               loop={false}
@@ -40,7 +41,7 @@ const Header = () => {
             <h2 className="tech-category">Back-End Technologies</h2>
             <Typed
               className="typed-text"
-              strings={['Ruby', 'Ruby on Rails', 'NodeJS', 'ExpressJs', 'Python', 'Flask', 'MongoDB', 'Mongoose', 'Oracle', 'PostGreSql', 'SQL']}
+              strings={['Python', 'Flask', 'FastAPI', 'Django', 'Ruby on Rails', 'Node.js', 'GraphQL', 'PostgreSQL', 'MongoDB']}
               typeSpeed={40}
               backSpeed={60}
               loop={false}
@@ -52,13 +53,13 @@ const Header = () => {
         {currentSection === 'devops' && (
           <>
             <h2 className="tech-category">DevOps Tools</h2>
-            <Typed className="typed-text" strings={['Git', 'Docker', 'Kubernetes', 'AWS']} typeSpeed={40} backSpeed={60} loop={false} onComplete={handleDevOpsComplete} />
+            <Typed className="typed-text" strings={['AWS', 'Terraform', 'Docker', 'Kubernetes', 'GitHub Actions']} typeSpeed={40} backSpeed={60} loop={false} onComplete={handleDevOpsComplete} />
           </>
         )}
 
-        <a href="#" className="btn-main-offer">
+        <Link smooth={true} to="contact" offset={-110} href="#contact" className="btn-main-offer">
           Contact Me
-        </a>
+        </Link>
       </div>
     </div>
   );

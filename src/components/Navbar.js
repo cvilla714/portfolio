@@ -1,45 +1,47 @@
-import React from "react";
-import logo from "../logo.jpg";
+import React, { useState } from "react";
 //React fontawesome imports
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faBars } from "@fortawesome/free-solid-svg-icons";
 import { Link } from "react-scroll";
 
+const sections = [
+  { to: "home", label: "Home" },
+  { to: "about", label: "about me", offset: -110 },
+  { to: "experience", label: "experience", offset: -96 },
+  { to: "portfolio", label: "portfolio", offset: -110 },
+  { to: "contact", label: "contact me", offset: -110 },
+];
+
 const Navbar = () => {
+  const [open, setOpen] = useState(false);
+
   return (
     <nav className="navbar navbar-expand-lg navbar-light bg-dark fixed-top">
       <div className="container">
-        <a className="navbar-brand text-white logo" href="#">
+        <a className="navbar-brand text-white logo" href="#home">
           Cosmel Villalobos
-          {/* <img className="logo" src={logo} alt="logo..." /> */}
         </a>
 
-        <button className="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+        <button
+          className="navbar-toggler"
+          type="button"
+          onClick={() => setOpen(!open)}
+          aria-controls="navbarSupportedContent"
+          aria-expanded={open}
+          aria-label="Toggle navigation"
+        >
           <FontAwesomeIcon icon={faBars} style={{ color: "#fff" }} />
         </button>
 
-        <div className="collapse navbar-collapse" id="navbarSupportedContent">
+        <div className={`collapse navbar-collapse ${open ? "show" : ""}`} id="navbarSupportedContent">
           <ul className="navbar-nav ml-auto">
-            <li className="nav-item active">
-              <Link smooth={true} to="home" className="nav-link" href="#">
-                Home <span className="sr-only">(current)</span>
-              </Link>
-            </li>
-            <li className="nav-item">
-              <Link smooth={true} to="about" offset={-110} className="nav-link" href="#">
-                about me
-              </Link>
-            </li>
-            <li className="nav-item">
-              <Link smooth={true} to="portfolio" offset={-110} className="nav-link" href="#">
-                portfolio
-              </Link>
-            </li>
-            <li className="nav-item">
-              <Link smooth={true} to="contact" offset={-110} className="nav-link" href="#">
-                contact me
-              </Link>
-            </li>
+            {sections.map(({ to, label, offset }) => (
+              <li key={to} className="nav-item">
+                <Link smooth={true} to={to} offset={offset} className="nav-link" href={`#${to}`} onClick={() => setOpen(false)}>
+                  {label}
+                </Link>
+              </li>
+            ))}
           </ul>
         </div>
       </div>
