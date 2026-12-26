@@ -129,7 +129,7 @@ const Porftolio = () => {
         <a
           className="hyper-link"
           onClick={() =>
-            window.open('https://mighty-stream-12623.herokuapp.com/', '_blank')
+            window.open('https://cosmel-contact-keeper.vercel.app/', '_blank')
           }
         >
           <RiVidicon2Fill className="portfolio-media" />
@@ -405,7 +405,7 @@ const Porftolio = () => {
           className="hyper-link"
           onClick={() =>
             window.open(
-              'https://rawcdn.githack.com/cvilla714/restaurant-page/4e6e899bba8894e04bb6481fdfec67082086a407/dist/index.html',
+              'https://cvilla714.github.io/restaurant-page/',
               '_blank',
             )
           }
@@ -476,7 +476,7 @@ const Porftolio = () => {
           className="hyper-link"
           onClick={() =>
             window.open(
-              'https://rawcdn.githack.com/cvilla714/list/2d7d50834770fd5e9d7f2a3b5203a9db841d2e85/dist/index.html',
+              'https://cvilla714.github.io/list/dist/',
               '_blank',
             )
           }
@@ -549,7 +549,7 @@ const Porftolio = () => {
           className="hyper-link"
           onClick={() =>
             window.open(
-              'https://rawcdn.githack.com/cvilla714/weather-app/e69d6a5a8edc54b6dcffc98761f872ad1898e26f/dist/index.html',
+              'https://cvilla714.github.io/weather-app/dist/',
               '_blank',
             )
           }
@@ -620,16 +620,6 @@ const Porftolio = () => {
           <button className="btn btn-success mx-1">PostgreSQL</button>
           <button className="btn btn-success mx-1">RSpec</button>
         </div>
-        <br />
-        <b>DemoLink:</b>{' '}
-        <a
-          className="hyper-link"
-          onClick={() =>
-            window.open('https://morning-island-07101.herokuapp.com/', '_blank')
-          }
-        >
-          <RiVidicon2Fill className="portfolio-media" />
-        </a>
         <br />
         <b>
           GitHubCode:
